@@ -28,6 +28,9 @@ jobs:
       - name: Extract engine
         run: unzip -q engine-3.zip -d engine
 
+            - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Install SDK
         run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
 
