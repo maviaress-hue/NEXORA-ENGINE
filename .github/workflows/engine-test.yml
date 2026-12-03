@@ -12,7 +12,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-
     steps:
       - uses: actions/checkout@v4
 
@@ -21,18 +20,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - uses: android-actions/setup-android@v4
+
+      - name: Install SDK
+        run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Extract engine
         run: unzip -q engine-3.zip -d engine
-
-            - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK
-        run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
 
       - name: Build APK
         working-directory: engine
